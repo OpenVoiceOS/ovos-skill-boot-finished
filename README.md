@@ -1,81 +1,72 @@
 # Finished Booting Skill
+<!-- agent-hint
+covers: what the skill does, how to install it, what to say to it, its settings
+source: __init__.py, pyproject.toml, settingsmeta.yml, locale/
+generated: no
+verify: python3 docs/check_examples.py
+see: docs/index.md
+-->
 
-## Summary
+This [OpenVoiceOS](https://github.com/OpenVoiceOS) skill tells you when the assistant is ready after it starts.
+It waits for the services of the assistant to report ready, and then it sends the `mycroft.ready` message.
+On that message it plays a sound, blinks the enclosure eyes and says that it is ready.
 
-This skill notifies you when OpenVoiceOS (OVOS) finishes booting and all core services are ready. It can speak the notification, play a sound, or just log the event, based on your settings.
+## Install
 
-## Description
-
-The skill checks core services, such as network, internet, and GUI, and tells you when OVOS is ready to use. You can configure the type of ready notification: spoken, a sound effect, or a visual signal on devices that support it. Voice commands turn the readiness alerts on or off.
-
-### Key Features
-
-- Monitors system readiness by checking core services, such as network, internet, and the GUI.
-- Notifies you when OVOS is fully ready.
-- Turns ready notifications on or off through voice commands.
-- Lets you configure spoken readiness notifications and sound effects.
-
-## Configuration
-
-Use the `settings.json` file to change the skill behavior.
-
-```javascript
-{
-  "speak_ready": true,        // Enables or disables spoken notifications for readiness
-  "ready_sound": true,         // Enables or disables sound notifications for readiness
-  "ready_settings": [
-    "skills",                  // Services to check before notifying readiness
-    "voice",
-    "audio",
-    "gui",
-    "internet"
-  ]
-}
+```bash
+uv pip install --prerelease=allow ovos-skill-boot-finished
 ```
 
-The `ready_settings` option lets you tailor notifications to the role of the device. For example, a server setup can monitor only core services, while a full OVOS device can wait for the GUI and audio stack. You can also add specific skills to this list, so the skill only reports readiness once those skills load.
+The `--prerelease=allow` flag is necessary because the newest stable release, 0.5.0, has fewer languages than this documentation describes.
 
-If you omit `ready_settings`, the skill waits for `ovos-core` and all installed skills to be ready before it sends a notification.
+Install the package into the environment that runs OpenVoiceOS, then restart OpenVoiceOS.
+The `skills-audio` extra of `ovos-core` includes this skill.
 
-Valid `ready_settings` values:
+## What to say
 
-- `internet`: the device is connected to the internet.
-- `network`: the device is connected to the local network, but might not have internet.
-- `gui_connected`: a GUI client connected to the GUI socket.
-- `skills`: ovos-core reported ready.
-- `voice`: ovos-dinkum-listener reported ready.
-- `audio`: ovos-audio reported ready.
-- `gui`: the ovos-gui websocket reported ready.
-- `PHAL`: PHAL reported ready.
-- A specific skill's `skill_id` waits for that skill to load.
+| You say | Result | It answers |
+| :--- | :--- | :--- |
+| "Is the system ready?" | The skill checks the services | "My system is ready to go." or "My system is not fully ready yet." |
+| "Have you finished booting?" | The skill checks the services | "Everything is up and operational." or "Some services are still starting up." |
+| "Enable ready notifications" | The skill speaks when the assistant is ready | "Okay. I will tell you when I am ready after restarts." |
+| "Disable ready notifications" | The skill does not speak when the assistant is ready | "Okay. I will stop notifying you when I am ready." |
 
-## Voice Commands
+The answer to a question about readiness is one of several dialog lines.
+When the assistant is not ready, the answer comes after about 60 seconds or more.
 
-- **Enable Ready Notifications**: Turns on the spoken notification for when OVOS is ready.
-  - Example: "Enable ready notifications."
+The two notification commands change only the spoken notice.
+They do not change the sound, also when you say "disable ready sounds". Set `ready_sound` for the sound.
 
-- **Disable Ready Notifications**: Turns off the spoken notification.
-  - Example: "Disable ready notifications."
+The same question in other languages: "estás pronto?" (pt-PT), "Est-ce que le système est prêt" (fr-FR), "Ist das System bereit" (de-DE).
+[Voice commands](docs/voice-commands.md) lists all languages.
 
-- **Check if System is Ready**: Asks whether the system is fully ready.
-  - Example: "Is the system ready?"
+## Settings
 
-## Examples
+| Key | Default | Effect |
+| :--- | :--- | :--- |
+| `speak_ready` | `true` | The skill says that it is ready. |
+| `ready_sound` | `true` | The skill plays a sound when it is ready. |
+| `ready_settings` | not set | The list of services and skills to wait for. |
 
-- "Enable ready notifications."
-- "Disable ready speech."
-- "Is the system ready?"
+When `ready_settings` is not set, the skill waits for `ovos-core` and for each installed skill.
+A skill that does not answer keeps the assistant not ready.
+[Settings](docs/settings.md) gives the values of the list.
 
-## Related Projects
+## Documentation
 
-- [OpenVoiceOS/ovos-core](https://github.com/OpenVoiceOS/ovos-core): the OVOS assistant framework this skill reports readiness for.
-- [OpenVoiceOS/ovos-gui](https://github.com/OpenVoiceOS/ovos-gui): provides the `gui` and `gui_connected` readiness signals.
-- [OpenVoiceOS/ovos-PHAL](https://github.com/OpenVoiceOS/ovos-PHAL): provides the `PHAL` readiness signal.
+| Page | What you get there |
+| :--- | :--- |
+| [Documentation index](docs/index.md) | The reading order of the pages |
+| [Voice commands](docs/voice-commands.md) | Intents, answers and languages |
+| [Settings](docs/settings.md) | Each setting and each `ready_settings` value |
+| [Bus messages](docs/bus-messages.md) | The messages that the skill reads and sends |
+| [Technical manual: production operations](https://openvoiceos.github.io/beta-technical-manual/production-operations/) | Readiness checks and headless devices |
 
 ## Credits
 
-[NeonGeckoCom](https://github.com/NeonGeckoCom/skill-core_ready)
+The skill comes from [NeonGeckoCom/skill-core_ready](https://github.com/NeonGeckoCom/skill-core_ready).
 
-## Category
+## License
 
-**Daily**
+Apache License 2.0, see [LICENSE.md](LICENSE.md).
+`__init__.py` keeps the BSD-3-Clause notice of Neongecko.com Inc.
