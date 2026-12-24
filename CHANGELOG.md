@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.5a2](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.9.5a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.9.5a1...0.9.5a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#141](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/pull/141) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.9.5a1](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.9.5a1) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.9.4a1...0.9.5a1)
@@ -157,19 +165,19 @@
 
 ## [0.5.5a8](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.5.5a8) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.5.5a6...0.5.5a8)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.5.5a7...0.5.5a8)
 
 **Merged pull requests:**
 
 - translate\(kab\): update ready.dialog [\#96](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/pull/96) ([ovos-localize[bot]](https://github.com/apps/ovos-localize))
 
-## [0.5.5a6](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.5.5a6) (2026-08-26)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.5.5a7...0.5.5a6)
-
 ## [0.5.5a7](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.5.5a7) (2026-08-26)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.5.5a5...0.5.5a7)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.5.5a6...0.5.5a7)
+
+## [0.5.5a6](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.5.5a6) (2026-08-26)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.5.5a5...0.5.5a6)
 
 **Merged pull requests:**
 
@@ -343,20 +351,20 @@
 
 ## [0.4.10a1](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.4.10a1) (2025-01-25)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.4.9...0.4.10a1)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/V0.4.9...0.4.10a1)
 
 **Merged pull requests:**
 
 - Release 0.4.10a1 [\#52](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/pull/52) ([github-actions[bot]](https://github.com/apps/github-actions))
 - fix automations [\#51](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/pull/51) ([JarbasAl](https://github.com/JarbasAl))
 
-## [0.4.9](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.4.9) (2024-12-02)
-
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/V0.4.9...0.4.9)
-
 ## [V0.4.9](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/V0.4.9) (2024-12-02)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.4.9a6...V0.4.9)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.4.9...V0.4.9)
+
+## [0.4.9](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.4.9) (2024-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.4.9a6...0.4.9)
 
 **Merged pull requests:**
 
@@ -418,17 +426,9 @@
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.4.8a1...V0.4.8)
 
-**Merged pull requests:**
-
-- Release 0.4.8a1 [\#40](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/pull/40) ([github-actions[bot]](https://github.com/apps/github-actions))
-
 ## [0.4.8a1](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.4.8a1) (2024-11-19)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/compare/0.4.7...0.4.8a1)
-
-**Merged pull requests:**
-
-- fix:allow workshop 3.0.0 [\#39](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/pull/39) ([JarbasAl](https://github.com/JarbasAl))
 
 ## [0.4.7](https://github.com/OpenVoiceOS/ovos-skill-boot-finished/tree/0.4.7) (2024-11-17)
 
