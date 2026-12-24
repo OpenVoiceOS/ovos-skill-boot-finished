@@ -43,8 +43,10 @@ python3 docs/check_examples.py
 - A locale with the enable or disable intent has both `.intent` files and both `.blacklist` files.
 - A sentence of one of those two intents passes its own blacklist and is blocked by the other one.
 - Each locale with `.intent` files has `test/end2end/golden_utterances_<lang>.jsonl`.
-- Golden rows route to their intent, and negative rows reach no intent of this skill.
-  `pyproject.toml` sets the minimum routing rate to 0.9.
+- At least 90% of the routing checks go right (`ovoscope_min_routing_rate` in `pyproject.toml`).
+  A golden row must reach its intent, and a negative row must reach no intent of this skill.
+  A row that routes wrong skips its test and lowers the rate, so read the skipped tests.
+  A negative row that routes right does not count in the rate.
 - The `en-US` dialog files share no line (`test_intents_en_us.py`).
 - The default wait list leaves out blacklisted skills (`test_plugin.py`).
 - `skill-check.yml` fails when `locale/en-US` is missing.

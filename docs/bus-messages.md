@@ -26,7 +26,7 @@ Such a program waits for `mycroft.ready`. This skill sends that message after it
 | Message | When |
 | :--- | :--- |
 | `mycroft.ready.check` | When the skill loads, and after a `mycroft.ready.check` that fails |
-| `mycroft.<name>.is_ready` | During a check, one for each name that waits |
+| `mycroft.<name>.is_ready` | During a check, for each name that did not report ready, except the network, internet and `gui_connected` names |
 | `mycroft.ready` | After a `mycroft.ready.check` that succeeds |
 | `enclosure.eyes.on` | On `mycroft.ready` |
 | `enclosure.eyes.blink` | On `mycroft.ready`, after the skill sends the spoken notice, with `side` set to `b` |
@@ -39,7 +39,9 @@ The answer has a `status` field.
 
 ## One check
 
-1. The skill asks each name in the list. It waits up to 3 seconds for each answer.
+1. The skill asks each name in the list that did not report ready. It waits up to 3 seconds for each answer.
+   It does not ask `network`, `network_skills`, `internet`, `internet_skills` or `gui_connected`.
+   For these names, it uses the connection messages that it received.
 2. When a name did not report ready, the skill waits 3 seconds and asks again.
 3. The skill stops after a round that ends 60 seconds or more from the start.
 4. When a check from `mycroft.ready.check` fails, the skill waits 5 seconds and sends `mycroft.ready.check` again.
