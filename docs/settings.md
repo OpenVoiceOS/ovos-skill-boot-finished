@@ -34,7 +34,7 @@ This device is ready when `ovos-core` reports ready. It does not speak and does 
 
 The `sounds.acknowledge` key of `mycroft.conf` selects the sound file.
 
-The settings page of a user interface shows only `speak_ready`.
+`settingsmeta.yml` describes only `speak_ready` for a settings user interface.
 
 ## The default list
 
@@ -43,8 +43,8 @@ When `ready_settings` is not set, the skill waits for these:
 1. `skills`, the status of `ovos-core`.
 2. Each installed skill. This includes skill packages and skill folders in the skill directories.
 
-A release after 0.9.4a1 leaves out the skills in `skills.blacklisted_skills` of `mycroft.conf`.
-The releases up to 0.9.4a1 also wait for blacklisted skills.
+The source on the `dev` branch leaves out the skills in `skills.blacklisted_skills` of `mycroft.conf`.
+The releases from 0.4.7 to 0.9.4a1 do not leave them out: they also wait for blacklisted skills.
 A blacklisted skill does not load, so with one of those releases, set `ready_settings`.
 
 A skill in the list that does not answer keeps the assistant not ready.

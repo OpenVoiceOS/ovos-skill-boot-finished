@@ -20,6 +20,7 @@ uv pip install --prerelease=allow ovos-skill-boot-finished
 The `--prerelease=allow` flag is necessary because the newest stable release, 0.5.0, has fewer languages than this documentation describes.
 
 Install the package into the environment that runs OpenVoiceOS, then restart OpenVoiceOS.
+The prerelease requires `ovos-workshop>=9.8.0a1`, so that environment must run the prerelease packages of OpenVoiceOS.
 The `skills-audio` extra of `ovos-core` includes this skill.
 
 ## What to say

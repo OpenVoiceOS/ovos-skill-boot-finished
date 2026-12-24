@@ -25,11 +25,14 @@ Such a program waits for `mycroft.ready`. This skill sends that message after it
 
 | Message | When |
 | :--- | :--- |
-| `mycroft.ready.check` | When the skill loads, and after a check that fails |
+| `mycroft.ready.check` | When the skill loads, and after a `mycroft.ready.check` that fails |
 | `mycroft.<name>.is_ready` | During a check, one for each name that waits |
-| `mycroft.ready` | After a check that succeeds |
+| `mycroft.ready` | After a `mycroft.ready.check` that succeeds |
 | `enclosure.eyes.on` | On `mycroft.ready` |
-| `enclosure.eyes.blink` | On `mycroft.ready`, after the spoken notice, with `side` set to `b` |
+| `enclosure.eyes.blink` | On `mycroft.ready`, after the skill sends the spoken notice, with `side` set to `b` |
+
+The sound and the spoken lines are not in this table.
+The skill calls the `OVOSSkill` methods `acknowledge` and `speak_dialog` for them, and those methods send their own messages.
 
 In the context of `mycroft.<name>.is_ready`, `source` is `skills` and `destination` is the name.
 The answer has a `status` field.
@@ -39,11 +42,12 @@ The answer has a `status` field.
 1. The skill asks each name in the list. It waits up to 3 seconds for each answer.
 2. When a name did not report ready, the skill waits 3 seconds and asks again.
 3. The skill stops after a round that ends 60 seconds or more from the start.
-4. When the check fails, the skill waits 5 seconds and sends `mycroft.ready.check` again.
+4. When a check from `mycroft.ready.check` fails, the skill waits 5 seconds and sends `mycroft.ready.check` again.
 
 There is no limit on the number of checks after a failure.
 
-Each check that succeeds sends `mycroft.ready`.
+Each `mycroft.ready.check` that succeeds sends `mycroft.ready`.
+The readiness question of a user does the same check, but it sends no `mycroft.ready` and no `mycroft.ready.check`.
 When a program sends `mycroft.ready.check` to an assistant that is ready, the skill plays the sound and speaks again.
 
 ---
