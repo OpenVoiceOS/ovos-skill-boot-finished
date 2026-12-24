@@ -29,7 +29,7 @@ uv pip install --python .venv/bin/python --prerelease=allow -e ".[test]" "ovos-c
 .venv/bin/pytest test/end2end/
 ```
 
-`lint.yml` runs `ruff check`. Its result does not block a merge.
+`lint.yml` runs `ruff check` and `actionlint`. A `ruff` finding does not fail the job. An `actionlint` finding in a workflow file fails it.
 
 ```bash
 ruff check .
@@ -54,3 +54,4 @@ python3 docs/check_examples.py
 ## Branches
 
 Open a pull request to `dev`. A merge to `dev` publishes an alpha (`release_workflow.yml`).
+A merge that changes only Markdown files and images of the documentation publishes no alpha.
