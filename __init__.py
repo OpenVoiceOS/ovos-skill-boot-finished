@@ -30,7 +30,11 @@ from time import monotonic, sleep
 from typing import Dict, Optional
 
 from ovos_bus_client.message import Message
+from ovos_utils import classproperty
+from ovos_utils.gui import is_gui_connected
 from ovos_utils.log import LOG
+from ovos_utils.network_utils import is_connected_http
+from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
 
@@ -44,6 +48,15 @@ class BootFinishedSkill(OVOSSkill):
     _connected_event = threading.Event()
     _network_event = threading.Event()
     _gui_event = threading.Event()
+
+    @classproperty
+    def runtime_requirements(self) -> RuntimeRequirements:
+        return RuntimeRequirements(network_before_load=False,
+                                   internet_before_load=False,
+                                   requires_network=False,
+                                   requires_internet=False,
+                                   no_network_fallback=True,
+                                   no_internet_fallback=True)
 
     def initialize(self):
         """Initialize the skill by setting up event listeners for network, internet, GUI,
@@ -113,13 +126,17 @@ class BootFinishedSkill(OVOSSkill):
                 # already reported ready
                 continue
             if ser in ["network_skills", "network"]:
+                if not self._network_event.is_set():
+                    self._ask_connection_state()
                 services[ser] = self._network_event.is_set()
                 continue
             elif ser in ["internet_skills", "internet"]:
+                if not self._connected_event.is_set():
+                    self._ask_connection_state()
                 services[ser] = self._connected_event.is_set()
                 continue
             elif ser in ["gui_connected"]:
-                services[ser] = self._gui_event.is_set()
+                services[ser] = self._gui_event.is_set() or is_gui_connected(self.bus)
                 continue
             response = self.bus.wait_for_response(
                 Message(f'mycroft.{ser}.is_ready',
@@ -127,6 +144,20 @@ class BootFinishedSkill(OVOSSkill):
             if response and response.data['status']:
                 services[ser] = True
         return all([services[ser] for ser in services])
+
+    def _ask_connection_state(self) -> None:
+        """Ask the connectivity plugin, because the skill can load after the
+        messages that announce a connection. Check directly without an answer."""
+        response = self.bus.wait_for_response(Message("ovos.PHAL.internet_check"))
+        if response:
+            internet = response.data.get("internet_connected")
+            network = internet or response.data.get("network_connected")
+        else:
+            internet = network = is_connected_http()
+        if network:
+            self._network_event.set()
+        if internet:
+            self._connected_event.set()
 
     def handle_gui_connected(self, message: Message):
         """Handle the event indicating the GUI client is connected.
