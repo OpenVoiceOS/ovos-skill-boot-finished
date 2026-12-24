@@ -50,6 +50,7 @@ The same question in other languages: "estás pronto?" (pt-PT), "Est-ce que le s
 | `ready_settings` | not set | The list of services and skills to wait for. |
 
 When `ready_settings` is not set, the skill waits for `ovos-core` and for each installed skill that is not blacklisted.
+The releases from 0.4.7 to 0.9.4a1 also wait for blacklisted skills.
 A skill that does not answer keeps the assistant not ready.
 [Settings](docs/settings.md) gives the values of the list.
 

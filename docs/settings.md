@@ -43,7 +43,7 @@ When `ready_settings` is not set, the skill waits for these:
 1. `skills`, the status of `ovos-core`.
 2. Each installed skill. This includes skill packages and skill folders in the skill directories.
 
-The source on the `dev` branch leaves out the skills in `skills.blacklisted_skills` of `mycroft.conf`.
+Release 0.9.5a1 and later leave out the skills in `skills.blacklisted_skills` of `mycroft.conf`.
 The releases from 0.4.7 to 0.9.4a1 do not leave them out: they also wait for blacklisted skills.
 A blacklisted skill does not load, so with one of those releases, set `ready_settings`.
 
@@ -78,7 +78,7 @@ When `ready_settings` is an empty list, the assistant is ready at once.
 
 ## Connection and GUI state
 
-The source on the `dev` branch asks for these states, because the skill can load after the messages that announce them.
+Release 0.9.5a1 and later ask for these states, because the skill can load after the messages that announce them.
 
 The skill records a connection from `mycroft.network.connected` or `mycroft.internet.connected`.
 `mycroft.internet.connected` records the network and the internet.

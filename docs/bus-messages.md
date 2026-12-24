@@ -44,6 +44,8 @@ It has the `internet_connected` and `network_connected` fields.
 `is_gui_connected` of `ovos-utils` sends `gui.status.request` for the skill.
 The answer is `gui.status.request.response`, with a `connected` field.
 
+The releases up to 0.9.4a1 do not send these two requests and do no direct check.
+
 ## One check
 
 1. The skill takes each name in the list that did not report ready, one after the other.
