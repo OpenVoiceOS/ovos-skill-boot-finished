@@ -14,7 +14,7 @@ It answers three intents: ask if ready, enable the spoken notice, disable the sp
 | `settingsmeta.yml` | the `speak_ready` setting for a user interface |
 | `pyproject.toml` | package, entry point `ovos-skill-boot-finished.openvoiceos` |
 | `version.py` | version, written by the release workflows. Do not edit it. |
-| `test/unittests/` | handlers and blacklist files |
+| `test/unittests/` | handlers, blacklist files, connection and GUI state, offline load |
 | `test/end2end/` | plugin loading, dialog parity, golden and negative utterances, intents |
 | `docs/` | user documentation. `docs/check_examples.py` compares it with the source. |
 

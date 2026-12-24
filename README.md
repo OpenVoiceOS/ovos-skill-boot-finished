@@ -49,7 +49,7 @@ The same question in other languages: "estás pronto?" (pt-PT), "Est-ce que le s
 | `ready_sound` | `true` | The skill plays a sound when it is ready. |
 | `ready_settings` | not set | The list of services and skills to wait for. |
 
-When `ready_settings` is not set, the skill waits for `ovos-core` and for each installed skill.
+When `ready_settings` is not set, the skill waits for `ovos-core` and for each installed skill that is not blacklisted.
 A skill that does not answer keeps the assistant not ready.
 [Settings](docs/settings.md) gives the values of the list.
 

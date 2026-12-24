@@ -87,6 +87,8 @@ for node in ast.walk(tree):
         if owner == "self.enclosure" and attr in ENCLOSURE:
             sent.add(ENCLOSURE[attr])
     if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        if node.func.id == "is_gui_connected":  # ovos-utils sends the query
+            sent.add("gui.status.request")
         if node.func.id == "Message":
             arg = node.args[0]
             sent.add(arg.value if isinstance(arg, ast.Constant)
